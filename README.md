@@ -39,7 +39,4 @@ hyperparameters, per-topology load and SLA calibration) is in
 manuscript were trained for 500 episodes per seed and evaluated greedily
 on 30 independent request streams (seeds 101–130).
 
-## Funding
 
-This research was supported by an internal research grant from
-Telkom University, Jakarta.
