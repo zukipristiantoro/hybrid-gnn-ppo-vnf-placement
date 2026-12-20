@@ -1,0 +1,441 @@
+{
+  "Abilene": {
+    "methods": {
+      "ffd": {
+        "acceptance_ratio": {
+          "mean": 0.7293632951676369,
+          "ci95": 0.024857473770019924,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.23075487534079347,
+          "ci95": 0.007963775647941759,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.0043847773115541465,
+          "ci95": 0.00029566653853410065,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 37.630323564510846,
+          "ci95": 0.8587074271678097,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 821.2355290937868,
+          "ci95": 33.2100687140996,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.41188032441483263,
+          "ci95": 0.019227718078331762,
+          "n": 30
+        }
+      },
+      "mlp": {
+        "acceptance_ratio": {
+          "mean": 0.841709637554762,
+          "ci95": 0.019614461642857545,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.29060774038746634,
+          "ci95": 0.009672034185432065,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.005058870352935874,
+          "ci95": 0.00039149435707196075,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 34.21634714624505,
+          "ci95": 0.6412457299713408,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 1011.5012833453703,
+          "ci95": 31.87539883212321,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.36835570924466554,
+          "ci95": 0.015516024880165302,
+          "n": 30
+        }
+      }
+    },
+    "wilcoxon": {
+      "mlp_vs_ffd": {
+        "acceptance_ratio": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.11234634238712515
+        },
+        "utilization": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.059852865046672865
+        },
+        "fragmentation": {
+          "p": 0.006639536470174789,
+          "significant": true,
+          "mean_diff": 0.0006740930413817276
+        },
+        "mean_latency_ms": {
+          "p": 1.862645149230957e-08,
+          "significant": true,
+          "mean_diff": -3.413976418265797
+        },
+        "energy_kw_tu": {
+          "p": 3.725290298461914e-09,
+          "significant": true,
+          "mean_diff": 190.26575425158353
+        },
+        "sla_violation_rate": {
+          "p": 0.001340603455901146,
+          "significant": true,
+          "mean_diff": -0.04352461517016709
+        }
+      }
+    }
+  },
+  "Cogentco": {
+    "methods": {
+      "mlp": {
+        "acceptance_ratio": {
+          "mean": 0.1671176599301204,
+          "ci95": 0.0030370785680790342,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.04870698502135233,
+          "ci95": 0.0006181684690035707,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.000894595870525511,
+          "ci95": 1.7977664821577107e-05,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 112.82238773345897,
+          "ci95": 0.9687054409685709,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 2810.5646588844234,
+          "ci95": 35.970683975509026,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.4961549502061093,
+          "ci95": 0.008466899075565986,
+          "n": 30
+        }
+      }
+    },
+    "wilcoxon": {}
+  },
+  "Geant2012": {
+    "methods": {
+      "ffd": {
+        "acceptance_ratio": {
+          "mean": 0.6511017020782425,
+          "ci95": 0.01080117584228077,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.2082302958976952,
+          "ci95": 0.0016575837069492914,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.004155991410422678,
+          "ci95": 0.00011607153231103784,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 23.88831446263704,
+          "ci95": 0.17902328799918374,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 2274.020993892043,
+          "ci95": 15.885240322277316,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.1366615746631086,
+          "ci95": 0.007179768396507315,
+          "n": 30
+        }
+      },
+      "gnn": {
+        "acceptance_ratio": {
+          "mean": 0.8044401322388066,
+          "ci95": 0.007571003230618009,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.2697647374349688,
+          "ci95": 0.00629255376866961,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.0025327811619716683,
+          "ci95": 0.00016274242715998735,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 14.96406006060107,
+          "ci95": 0.15438943170307867,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 4327.716423848629,
+          "ci95": 82.07681506773429,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.02965477587852748,
+          "ci95": 0.0034561386040088066,
+          "n": 30
+        }
+      },
+      "mlp": {
+        "acceptance_ratio": {
+          "mean": 0.8617641624480005,
+          "ci95": 0.006487478219038532,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.288348001404038,
+          "ci95": 0.005839117255462085,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.006802139839190837,
+          "ci95": 0.00022849179573202017,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 38.46951561542369,
+          "ci95": 0.49270449477849804,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 3237.756177245901,
+          "ci95": 71.88727038819593,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.42942507522921264,
+          "ci95": 0.010944440903156386,
+          "n": 30
+        }
+      }
+    },
+    "wilcoxon": {
+      "gnn_vs_ffd": {
+        "acceptance_ratio": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.15333843016056414
+        },
+        "utilization": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.06153444153727361
+        },
+        "fragmentation": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.0016232102484510097
+        },
+        "mean_latency_ms": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -8.92425440203597
+        },
+        "energy_kw_tu": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 2053.6954299565864
+        },
+        "sla_violation_rate": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.10700679878458112
+        }
+      },
+      "mlp_vs_ffd": {
+        "acceptance_ratio": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.210662460369758
+        },
+        "utilization": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.08011770550634278
+        },
+        "fragmentation": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.002646148428768159
+        },
+        "mean_latency_ms": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 14.581201152786647
+        },
+        "energy_kw_tu": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 963.7351833538582
+        },
+        "sla_violation_rate": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.292763500566104
+        }
+      },
+      "gnn_vs_mlp": {
+        "acceptance_ratio": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.057324030209193855
+        },
+        "utilization": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.018583263969069175
+        },
+        "fragmentation": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.004269358677219169
+        },
+        "mean_latency_ms": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -23.505455554822618
+        },
+        "energy_kw_tu": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 1089.9602466027281
+        },
+        "sla_violation_rate": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": -0.39977029935068514
+        }
+      }
+    }
+  },
+  "Uunet": {
+    "methods": {
+      "ffd": {
+        "acceptance_ratio": {
+          "mean": 0.33096986789955196,
+          "ci95": 0.01661195383026529,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.10321189635671842,
+          "ci95": 0.007426597719470049,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.001507357992173885,
+          "ci95": 0.00011376670421965432,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 34.64348088427656,
+          "ci95": 0.43685933176424363,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 1596.9750537011862,
+          "ci95": 108.19854502900766,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.23569508744434622,
+          "ci95": 0.011555728706229552,
+          "n": 30
+        }
+      },
+      "mlp": {
+        "acceptance_ratio": {
+          "mean": 0.7650351932800272,
+          "ci95": 0.012592474811908134,
+          "n": 30
+        },
+        "utilization": {
+          "mean": 0.25293544432140175,
+          "ci95": 0.0035920722982547724,
+          "n": 30
+        },
+        "fragmentation": {
+          "mean": 0.005931131312714392,
+          "ci95": 0.00011544237616381612,
+          "n": 30
+        },
+        "mean_latency_ms": {
+          "mean": 44.92501234546375,
+          "ci95": 0.4835516819042196,
+          "n": 30
+        },
+        "energy_kw_tu": {
+          "mean": 3433.0620199848727,
+          "ci95": 64.13579790037014,
+          "n": 30
+        },
+        "sla_violation_rate": {
+          "mean": 0.3916526214871291,
+          "ci95": 0.0075755317880936805,
+          "n": 30
+        }
+      }
+    },
+    "wilcoxon": {
+      "mlp_vs_ffd": {
+        "acceptance_ratio": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.43406532538047526
+        },
+        "utilization": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.14972354796468335
+        },
+        "fragmentation": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.004423773320540507
+        },
+        "mean_latency_ms": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 10.281531461187186
+        },
+        "energy_kw_tu": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 1836.0869662836865
+        },
+        "sla_violation_rate": {
+          "p": 1.862645149230957e-09,
+          "significant": true,
+          "mean_diff": 0.15595753404278287
+        }
+      }
+    }
+  }
+}

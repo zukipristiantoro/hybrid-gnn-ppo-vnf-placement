@@ -1,0 +1,44 @@
+# Phase 1 configuration — every numeric choice the paper does NOT specify.
+# The paper (Sec. 2.2) only says: Poisson arrivals; chain length, per-VNF
+# demands and SLA thresholds from bounded uniform distributions; Table 1
+# gives Topology Zoo 20-500 nodes. All numbers below are OUR choices,
+# recorded here so Phase 2 / the paper can reproduce them exactly.
+# Units: CPU/memory in abstract "units", bandwidth in Mbit/s, latency in ms,
+# time in abstract time units, power in Watt.
+
+seed_base: 1000        # substrate capacities drawn once per topology with seed_base
+run_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # one request-stream seed per run
+
+simulation:
+  horizon: 1000.0          # time units per run
+  arrival_rate: 0.5        # Poisson lambda (requests per time unit) -> ~500 req/run
+  holding_mean: 100.0      # exponential mean holding time of an accepted SFC
+
+substrate:
+  node_cpu: [40, 80]       # uniform CPU units per node
+  node_mem: [80, 160]      # uniform memory units per node
+  # Link bandwidth: Geant2012 uses its real LinkSpeedRaw (155 Mbit/s-10 Gbit/s).
+  # Topologies without LinkSpeed get uniform bandwidth in this range:
+  link_bw_fallback_mbps: [1000, 10000]
+  # Link latency: propagation delay from node lat/lon (fiber 2e5 km/s) + 0.5 ms
+  # per-hop processing. Links without coordinates get uniform latency:
+  link_latency_fallback_ms: [1.0, 5.0]
+  prop_speed_km_per_s: 200000.0
+  per_hop_ms: 0.5
+
+requests:
+  chain_length: [2, 5]     # uniform integer, inclusive
+  vnf_cpu: [2, 8]          # uniform units
+  vnf_mem: [4, 16]         # uniform units
+  # Virtual-link bandwidth demand, uniform Mbit/s. Range chosen against the
+  # SNDLib geant peak matrix (median 699.5 Mbit/s, mean 6493.5, heavy-tailed):
+  # our range sits at the low end of real demands, scaled to our substrate
+  # whose median link is ~1-2.5 Gbit/s.
+  vlink_bw_mbps: [50, 500]
+  sla_latency_ms: [20, 60]  # uniform end-to-end latency budget per request
+
+energy:
+  p_idle_w: 100.0          # power of a node hosting >=1 VNF at zero load
+  p_max_w: 250.0           # power at full CPU utilisation
+  # A node hosting no VNF is assumed powered off (0 W). This is an
+  # optimistic consolidation model and is stated as such in the report.
