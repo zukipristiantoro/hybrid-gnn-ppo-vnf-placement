@@ -2,8 +2,8 @@
 
 Code and data accompanying the manuscript *"AI-driven resource provisioning
 in NFV environments for network infrastructure optimization"* by
-Zuki Pristiantoro Putro, Achmad Udin Zailani, and Haddad Alwi Yaffie
-(Telkom University, Jakarta), submitted to Jurnal RESTI.
+Zuki Pristiantoro Putro
+(Telkom University, Jakarta), 
 
 The study formulates Virtual Network Function (VNF) placement and Service
 Function Chain (SFC) embedding as a sequential decision task and solves it
