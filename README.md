@@ -10,8 +10,8 @@ Function Chain (SFC) embedding as a sequential decision task and solves it
 with a hybrid Graph Neural Network + Proximal Policy Optimization (GNN-PPO)
 agent with an attention mechanism. The agent is evaluated entirely inside a
 pure-Python discrete-event simulator over four real Internet Topology Zoo
-substrates (Geant2012, Cogentco, Uunet, Abilene) against a First Fit
-Decreasing (FFD) heuristic and a vanilla PPO (MLP encoder) ablation, on
+substrates (Geant2012, Cogentco, Uunet, Abilene) against First Fit Decreasing (FFD), Best Fit Decreasing (BFD), and
+Random Fit heuristics and a vanilla PPO (MLP encoder) ablation, on
 acceptance ratio, utilization, fragmentation, end-to-end latency, energy
 consumption, and SLA violation rate. No NFV orchestrator, SDN controller,
 NS-3, or OpenStack testbed is involved.
@@ -26,6 +26,9 @@ NS-3, or OpenStack testbed is involved.
 - `results/phase1/`, `results/phase2/` — evaluation outputs
   (`eval_all.csv`, `summary_final.json`, calibration and FFD summaries)
 - `reports/` — Phase 1 and Phase 2 experiment reports
+- `code/phase3/` — BFD/Random Fit baselines, per-request and load-sensitivity runs
+- `code/phase4/` — attention ablation and Cogentco second-seed training/evaluation
+- `results/phase3/`, `results/phase4/` — baseline, load, ablation, and pooled Cogentco outputs
 - `figures/` — scripts that generate the manuscript figures
 
 Trained checkpoints and virtual environments are not included.
@@ -133,6 +136,10 @@ hyperparameters, per-topology load and SLA calibration) is in
 `code/phase1/config.yaml` and `code/phase2/config.yaml`. Models in the
 manuscript were trained for 500 episodes per seed and evaluated greedily
 on 30 independent request streams (seeds 101–130).
+
+Cogentco GNN-PPO results in the manuscript pool two training seeds
+(11 and 12); the attention ablation compares against the seed-11 model
+on both sides. See `reports/phase4_report.md`.
 
 ## Funding
 
