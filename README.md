@@ -2,8 +2,8 @@
 
 Code and data accompanying the manuscript *"AI-driven resource provisioning
 in NFV environments for network infrastructure optimization"* by
-Zuki Pristiantoro Putro
-(Telkom University, Jakarta), 
+Zuki Pristiantoro Putro, Achmad Udin Zailani, and Haddad Alwi Yaffie
+(Telkom University, Jakarta), submitted to Jurnal RESTI.
 
 The study formulates Virtual Network Function (VNF) placement and Service
 Function Chain (SFC) embedding as a sequential decision task and solves it
@@ -30,6 +30,101 @@ NS-3, or OpenStack testbed is involved.
 
 Trained checkpoints and virtual environments are not included.
 
+## Usage
+
+### 1. Clone and install
+
+```bash
+git clone https://github.com/zukipristiantoro/hybrid-gnn-ppo-vnf-placement.git
+cd hybrid-gnn-ppo-vnf-placement
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install numpy pandas scipy networkx pyyaml matplotlib
+```
+
+Python 3.12 was used for the manuscript experiments. A GPU is not
+required; all training and evaluation run on CPU.
+
+### 2. Phase 1 — simulator and FFD baseline
+
+```bash
+python code/phase1/run_phase1.py
+```
+
+This loads the four Topology Zoo substrates in `data/`, generates the
+synthetic Poisson request streams configured in `code/phase1/config.yaml`,
+and evaluates the First Fit Decreasing (FFD) baseline. Outputs are written
+under `results/phase1/`.
+
+### 3. Calibration
+
+```bash
+python code/phase2/calibrate.py
+```
+
+Computes the per-topology arrival-rate normalisation and SLA budgets used
+in Phase 2 and writes `results/phase2/calibration.json`. The calibrated
+values are already recorded in `code/phase2/config.yaml`, so this step is
+only needed if you change the substrate or request-stream parameters.
+
+### 4. Train a model
+
+Trained checkpoints are not included in this repository, so train before
+evaluating a learned method:
+
+```bash
+# GNN-PPO on Geant2012, 500 episodes, seed 11
+python code/phase2/train.py --topo Geant2012 --method gnn \
+    --episodes 500 --seed 11 --out checkpoints/geant2012_gnn_seed11
+
+# Vanilla PPO (MLP encoder) ablation
+python code/phase2/train.py --topo Geant2012 --method mlp \
+    --episodes 500 --seed 11 --out checkpoints/geant2012_mlp_seed11
+```
+
+`--topo` accepts `Geant2012`, `Cogentco`, `Uunet`, and `Abilene`.
+Training is CPU-only and slow on the large Cogentco substrate (about
+16 s/episode for GNN-PPO); the shell scripts `code/phase2/run_*_queue.sh`
+show the exact command sequences used for the manuscript. Use
+`--resume <checkpoint>` to continue an interrupted run.
+
+### 5. Evaluate
+
+```bash
+# Learned method on the 30 evaluation streams (seeds 101-130)
+python code/phase2/evaluate.py --topo Geant2012 --method gnn \
+    --ckpt checkpoints/geant2012_gnn_seed11 --model-seed 11 \
+    --streams 101-130 --out results/eval_geant2012_gnn.csv
+
+# FFD heuristic (no checkpoint needed)
+python code/phase2/evaluate.py --topo Geant2012 --method ffd \
+    --streams 101-130 --out results/eval_geant2012_ffd.csv
+```
+
+Each run reports acceptance ratio, utilization, fragmentation, mean
+end-to-end latency, energy consumption, and SLA violation rate per stream.
+
+### 6. Summarise and plot
+
+```bash
+python code/phase2/summarize.py
+python code/phase2/plot_curves.py
+```
+
+`summarize.py` aggregates the per-stream evaluation CSVs into mean ± 95%
+confidence intervals with Wilcoxon signed-rank comparisons, as reported in
+the manuscript tables. The scripts in `figures/` regenerate the manuscript
+diagrams.
+
+### Configuration
+
+All experiment parameters — request-stream distributions, reward weights,
+PPO hyperparameters (clip epsilon, GAE lambda, learning rate, batch size),
+and per-topology load/SLA calibration — are in `code/phase1/config.yaml`
+and `code/phase2/config.yaml`. Edit those files to run variants; no code
+changes are needed for parameter sweeps.
+
 ## Reproducing
 
 Python 3.12 with PyTorch (CPU), NumPy, pandas, SciPy, and NetworkX.
@@ -39,4 +134,7 @@ hyperparameters, per-topology load and SLA calibration) is in
 manuscript were trained for 500 episodes per seed and evaluated greedily
 on 30 independent request streams (seeds 101–130).
 
+## Funding
 
+This research was supported by an internal research grant from
+Telkom University, Jakarta.
