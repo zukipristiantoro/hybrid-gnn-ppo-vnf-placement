@@ -1,9 +1,7 @@
 # AI-Driven Resource Provisioning in NFV Environments
 
 Code and data accompanying the manuscript *"AI-driven resource provisioning
-in NFV environments for network infrastructure optimization"* by
-Zuki Pristiantoro Putro, Achmad Udin Zailani, and Haddad Alwi Yaffie
-(Telkom University, Jakarta), submitted to Jurnal RESTI.
+in NFV environments for network infrastructure optimization"*.
 
 The study formulates Virtual Network Function (VNF) placement and Service
 Function Chain (SFC) embedding as a sequential decision task and solves it
@@ -174,8 +172,3 @@ Cogentco GNN-PPO results in the manuscript pool two training seeds
 (11 and 12); the attention ablation compares against the seed-11 model
 on both sides. See `reports/phase4_report.md`.
 
-## Funding
-
-This research was supported by Direktorat PPM Universitas Telkom
-under the Skema Penelitian Dosen Pemula, grant
-6692/LIT06/PPM-LIT/2026.
