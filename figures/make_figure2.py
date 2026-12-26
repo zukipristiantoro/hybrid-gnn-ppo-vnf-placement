@@ -63,8 +63,7 @@ for hy in (17.5 + hh / 2, 1.0 + hh / 2):
             [16, 16, hy], color='black', linewidth=0.9)
     arrow(agg_right + gap / 2, hy, hx - 0.3, hy)
 
-out = ('/home/hatch/workspace/goals/beei-paper-q3-check/figures/'
-       'figure2_gnn_ppo_architecture.png')
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure2_gnn_ppo_architecture.png')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches='tight', pad_inches=0.06)
 print('saved', out)

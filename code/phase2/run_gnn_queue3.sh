@@ -1,6 +1,6 @@
 #!/bin/bash
 # Resume the tail of the GNN queue (queue2 was killed at Uunet s12 ep 465).
-cd ~/workspace/goals/beei-paper-q3-check/experiments/phase2
+cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 PY=./venv/bin/python
 run() { echo "=== $(date +%H:%M:%S) START $* ==="; "$@"; echo "=== $(date +%H:%M:%S) DONE rc=$? ==="; }

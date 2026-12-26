@@ -10,21 +10,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 os.chdir(ROOT)
 METRICS = ['acceptance_ratio', 'utilization', 'fragmentation',
            'mean_latency_ms', 'energy_kw_tu', 'sla_violation_rate']
-load = pd.read_csv('experiments/phase3/results/eval_load_sensitivity.csv')
+load = pd.read_csv('results/phase3/eval_load_sensitivity.csv')
 s11 = load[(load.topology == 'Cogentco') & (load.method == 'gnn')].copy()
 # 1x seed11 from phase2 eval subset streams 101-115 if not in load csv
-eval_all = pd.read_csv('experiments/phase2/results/eval_all.csv')
+eval_all = pd.read_csv('results/phase2/eval_all.csv')
 print('eval_all cols', list(eval_all.columns))
 s12_parts = []
 for scale in (0.5, 1.5, 2.0):
-    d = pd.read_csv(f'experiments/phase4/results/load_cogentco_gnn_s12_{scale}.csv')
+    d = pd.read_csv(f'results/phase4/load_cogentco_gnn_s12_{scale}.csv')
     s12_parts.append(d)
-s12_1x = pd.read_csv('experiments/phase4/results/eval_cogentco_gnn_s12.csv')
+s12_1x = pd.read_csv('results/phase4/eval_cogentco_gnn_s12.csv')
 s12_1x = s12_1x[s12_1x.stream_seed.between(101, 115)].copy()
 s12_1x['load_scale'] = 1.0
 s12_parts.append(s12_1x)
 s12 = pd.concat(s12_parts, ignore_index=True)
-s12.to_csv('experiments/phase4/results/load_cogentco_gnn_s12_all.csv', index=False)
+s12.to_csv('results/phase4/load_cogentco_gnn_s12_all.csv', index=False)
 
 # seed11 1x subset
 s11_1x = eval_all[(eval_all.topology == 'Cogentco') & (eval_all.method == 'gnn')
@@ -48,16 +48,16 @@ assert len(merged) == 60, len(merged)
 pooled = merged[['stream_seed', 'load_scale']].copy()
 for m in METRICS:
     pooled[m] = (merged[m + '_s11'] + merged[m + '_s12']) / 2
-pooled.to_csv('experiments/phase4/results/load_cogentco_gnn_pooled.csv', index=False)
+pooled.to_csv('results/phase4/load_cogentco_gnn_pooled.csv', index=False)
 result = {'seed11': summ(s11), 'seed12': summ(s12), 'pooled': summ(pooled)}
-json.dump(result, open('experiments/phase4/results/load_cogentco_pooled_summary.json', 'w'), indent=1)
+json.dump(result, open('results/phase4/load_cogentco_pooled_summary.json', 'w'), indent=1)
 for scale in ('0.5', '1.0', '1.5', '2.0'):
     print(scale, {k: (round(result[k][scale]['acceptance_ratio']['mean'], 4),
                       round(result[k][scale]['sla_violation_rate']['mean'], 4))
                   for k in result})
 
 # Figure 7 pooled Cogentco, others unchanged from LOAD json
-LOAD = json.load(open('experiments/phase3/results/load_sensitivity_summary.json'))
+LOAD = json.load(open('results/phase3/load_sensitivity_summary.json'))
 for scale in ('0.5', '1.0', '1.5', '2.0'):
     LOAD['Cogentco']['gnn'][scale] = result['pooled'][scale]
 plt.rcParams.update({'font.family': 'serif',

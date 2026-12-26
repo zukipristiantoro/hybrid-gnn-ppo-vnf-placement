@@ -4,7 +4,7 @@
 # episodes and the job can be resumed with --resume <ckpt>.
 # Order: slowest / most valuable first. Job 7 (Cogentco seed 12) is a
 # stretch goal: run it only if time permits after jobs 1-6.
-cd ~/workspace/goals/beei-paper-q3-check/experiments/phase2
+cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 PY=./venv/bin/python
 run() { echo "=== $(date +%H:%M:%S) START $* ==="; "$@"; echo "=== $(date +%H:%M:%S) DONE rc=$? ==="; }

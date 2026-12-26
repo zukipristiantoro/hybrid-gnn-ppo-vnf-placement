@@ -59,8 +59,7 @@ for title, sub in STAGES:
 arrow(prev_end, x)
 terminator(x, 'End')
 
-out = ('/home/hatch/workspace/goals/beei-paper-q3-check/figures/'
-       'figure1_research_framework_horizontal.png')
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure1_research_framework_horizontal.png')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches='tight', pad_inches=0.08)
 print('saved', out)

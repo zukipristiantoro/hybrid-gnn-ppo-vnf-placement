@@ -25,7 +25,9 @@ NS-3, or OpenStack testbed is involved.
   SNDLib matrices used only to calibrate the synthetic bandwidth-demand range
 - `results/phase1/`, `results/phase2/` — evaluation outputs
   (`eval_all.csv`, `summary_final.json`, calibration and FFD summaries)
-- `reports/` — Phase 1 and Phase 2 experiment reports
+- `reports/` — Phase 1-4 experiment reports
+- `code/reproduce_tables.py` — derives Tables 3-4 and Figures 4-6 data
+  from the result CSVs with stream-level seed pooling
 - `code/phase3/` — BFD/Random Fit baselines, per-request and load-sensitivity runs
 - `code/phase4/` — attention ablation and Cogentco second-seed training/evaluation
 - `results/phase3/`, `results/phase4/` — baseline, load, ablation, and pooled Cogentco outputs
@@ -116,9 +118,40 @@ python code/phase2/plot_curves.py
 ```
 
 `summarize.py` aggregates the per-stream evaluation CSVs into mean ± 95%
-confidence intervals with Wilcoxon signed-rank comparisons, as reported in
-the manuscript tables. The scripts in `figures/` regenerate the manuscript
-diagrams.
+confidence intervals with Wilcoxon signed-rank comparisons.
+
+### 7. Phase 3/4, pooling, and reproducing Tables 3-4 / Figures 4-7
+
+Phase 3 adds the BFD and Random Fit heuristics, per-request chain-length
+records, and load-sensitivity runs (`code/phase3/`, outputs in
+`results/phase3/`). Phase 4 adds the attention ablation and the second
+Cogentco training seed (`code/phase4/`, outputs in `results/phase4/`).
+
+To reproduce the manuscript Tables 3-4 exactly from the shipped result
+CSVs, without retraining:
+
+```bash
+python code/reproduce_tables.py
+```
+
+This pools learned methods at stream level (average over training seeds
+within each of the 30 evaluation streams, then mean ± 95% CI over
+streams). Cogentco GNN-PPO pools seeds 11 and 12, giving acceptance
+0.452, latency 44.35 ms, SLA violation 0.070, and energy 16,135 kW.tu.
+Geant2012 uses three seeds; Uunet and Abilene use two. It writes
+`results/reproduced_tables.json`.
+
+Regenerate Figures 4-7 (pooled Cogentco; Figure 7 load scope: Cogentco
+15 streams GNN-PPO/FFD only, Uunet GNN-PPO/FFD, vanilla PPO on
+Geant2012/Abilene only, no BFD/Random Fit):
+
+```bash
+python figures/make_figures_4_7.py
+```
+
+`code/phase3/make_figures_phase3.py` is superseded: its summary input
+reported Cogentco seed 11 only. Figures 1-3 scripts are also in
+`figures/`.
 
 ### Configuration
 
@@ -143,5 +176,6 @@ on both sides. See `reports/phase4_report.md`.
 
 ## Funding
 
-This research was supported by an internal research grant from
-Telkom University, Jakarta.
+This research was supported by Direktorat PPM Universitas Telkom
+under the Skema Penelitian Dosen Pemula, grant
+6692/LIT06/PPM-LIT/2026.

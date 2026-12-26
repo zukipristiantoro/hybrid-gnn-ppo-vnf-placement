@@ -59,8 +59,7 @@ box(7, 28.5, 86, 13.5, 'Request Stream', 'synthetic Poisson arrivals', 4.0, 3.6)
 box(7, 5, 86, 21.5, 'Placement and Routing',
     'k = 5 paths, Dijkstra fallback;\nrollback, feasibility masking')
 
-out = ('/home/hatch/workspace/goals/beei-paper-q3-check/figures/'
-       'figure3_system_implementation_half.png')
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure3_system_implementation_half.png')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches='tight', pad_inches=0.06)
 print('saved', out)

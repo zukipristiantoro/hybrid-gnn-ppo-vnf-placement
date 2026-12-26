@@ -3,7 +3,7 @@
 # greedy) and append rows to results/eval_all.csv. Run AFTER the GNN
 # queue finishes. Models already evaluated (pilot Geant GNN s11/s12,
 # all MLP, all FFD) are NOT re-evaluated, to avoid duplicate rows.
-cd ~/workspace/goals/beei-paper-q3-check/experiments/phase2
+cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 PY=./venv/bin/python
 run() { echo "=== $(date +%H:%M:%S) START $* ==="; "$@"; echo "=== $(date +%H:%M:%S) DONE rc=$? ==="; }

@@ -1,4 +1,7 @@
-"""Phase 3 result figures (grayscale, serif, booktabs-paper style).
+"""SUPERSEDED by figures/make_figures_4_7.py (pooled Cogentco).
+Kept for provenance; its summary input is Cogentco seed-11 only.
+
+Phase 3 result figures (grayscale, serif, booktabs-paper style).
 
 Figure 4: grouped bar acceptance ratio per topology, all 5 methods,
           error bars = 95% CI.

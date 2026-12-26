@@ -62,8 +62,7 @@ ax.add_patch(FancyArrowPatch((60.6, 14), (39.4, 14), arrowstyle='-|>',
 ax.text(50, 10.6, 'next state $S_{t+1}$,\nreward $r_t$', ha='center',
         va='center', fontsize=6.8, linespacing=1.3)
 
-out = ('/home/hatch/workspace/goals/beei-paper-q3-check/figures/'
-       'figure3_system_implementation.png')
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figure3_system_implementation.png')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 fig.savefig(out, dpi=300, bbox_inches='tight', pad_inches=0.06)
 print('saved', out)

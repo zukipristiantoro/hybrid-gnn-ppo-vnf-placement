@@ -1,7 +1,7 @@
 #!/bin/bash
 # Main-run MLP queue (sequential). See run_gnn_queue.sh for the
 # checkpoint/resume convention.
-cd ~/workspace/goals/beei-paper-q3-check/experiments/phase2
+cd "$(dirname "$0")"
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 PY=./venv/bin/python
 run() { echo "=== $(date +%H:%M:%S) START $* ==="; "$@"; echo "=== $(date +%H:%M:%S) DONE rc=$? ==="; }
